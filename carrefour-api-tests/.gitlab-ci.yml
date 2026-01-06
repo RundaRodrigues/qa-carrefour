@@ -1,0 +1,35 @@
+image: maven:3.9.5-eclipse-temurin-11
+
+stages:
+  - test
+  - report
+
+cache:
+  paths:
+    - .m2/repository
+
+variables:
+  MAVEN_CLI_OPTS: "--batch-mode"
+
+before_script:
+  - mvn --version
+
+test:
+  stage: test
+  script:
+    - mvn $MAVEN_CLI_OPTS clean test
+  artifacts:
+    when: always
+    paths:
+      - allure-results
+    expire_in: 1 week
+
+report:
+  stage: report
+  needs: [test]
+  script:
+    - mvn $MAVEN_CLI_OPTS allure:report
+  artifacts:
+    paths:
+      - target/site/allure-maven-plugin
+    expire_in: 1 week

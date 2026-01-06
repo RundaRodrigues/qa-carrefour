@@ -1,0 +1,25 @@
+{
+  "name": "carrefour-mobile-tests",
+  "version": "1.0.0",
+  "description": "Automação mobile do desafio do Banco Carrefour utilizando WebdriverIO e Appium.",
+  "main": "index.js",
+  "scripts": {
+    "test:android": "wdio run wdio.android.conf.js",
+    "test:ios": "wdio run wdio.ios.conf.js",
+    "allure:report": "allure generate allure-results --clean && echo 'Relatório gerado em build/allure-report'",
+    "allure:open": "allure open allure-results"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@wdio/cli": "^8.20.0",
+    "@wdio/appium-service": "^8.20.0",
+    "@wdio/mocha-framework": "^8.20.0",
+    "@wdio/spec-reporter": "^8.20.0",
+    "@wdio/allure-reporter": "^8.20.0",
+    "chai": "^4.3.7"
+  },
+  "dependencies": {
+    "dotenv": "^16.3.1"
+  }
+}

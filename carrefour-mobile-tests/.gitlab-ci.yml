@@ -1,0 +1,39 @@
+image: node:18
+
+stages:
+  - test
+
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - node_modules/
+
+variables:
+  NODE_ENV: test
+
+before_script:
+  - npm install
+
+test_android:
+  stage: test
+  script:
+    # Ajuste o comando abaixo conforme seu ambiente. Para executar em um dispositivo real
+    # via BrowserStack, defina as variáveis de ambiente BROWSERSTACK_USERNAME e
+    # BROWSERSTACK_ACCESS_KEY e configure as capabilities.
+    - npm run test:android
+  artifacts:
+    when: always
+    paths:
+      - allure-results
+    expire_in: 1 week
+
+# Você pode adicionar um job específico para iOS ou para geração de relatório Allure:
+#
+# test_ios:
+#   stage: test
+#   script:
+#     - npm run test:ios
+#   artifacts:
+#     paths:
+#       - allure-results
+#     expire_in: 1 week
